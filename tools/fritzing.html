@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Fritzing 元件图</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { overflow: hidden; background: #fff; }
+  .tile {
+    width: 900px; height: 675px;
+    display: grid; place-items: center;
+    background: #fff;
+  }
+  .tile img { display: block; }
+</style>
+</head>
+<body>
+<script>
+  /* [名字, 文件, 显示宽, 显示高] */
+  const items = [
+    ['led_red', 'src/led_red.svg', 260, 560],
+    ['r220',    'src/r220.svg',    700, 260],
+    ['r10k',    'src/r10k.svg',    700, 260],
+    ['button',  'src/button.svg',  420, 420],
+    ['ldr',     'src/ldr.svg',     420, 440]
+  ];
+  document.body.innerHTML = items.map(([k, src, w, h]) => `
+    <div class="tile">
+      <img src="../assets/parts/${src}" style="width:${w}px;height:${h}px;object-fit:contain" alt="">
+    </div>`).join('');
+</script>
+</body>
+</html>

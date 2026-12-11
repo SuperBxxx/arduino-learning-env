@@ -1,0 +1,21 @@
+# Local model config (contains an API key)
+chat.config.json
+
+# Development artefacts
+shots/
+boards/out/
+article_en.html
+.dsh-office-*/
+node_modules/
+
+# Generated binaries
+*.docx
+*.pdf
+!docs/*.pdf
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Unused board layout experiment, kept locally only
+boards/

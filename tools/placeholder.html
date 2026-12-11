@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>占位图生成</title>
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { overflow: hidden; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .tile {
+    width: 900px; height: 675px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #fbfcfd 0%, #f0f2f5 100%);
+    color: #8f9aa7;
+  }
+  .tile svg { width: 560px; height: 430px; }
+  .sp { font-size: 20px; color: #a6afbb; font-family: Consolas, monospace; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<script src="../js/icons.js"></script>
+<script>
+  /* [文件名, 图标名, 副标题, 裁切 viewBox] */
+  const items = [
+    ['uno',     'uno',      'ATmega328P / 16MHz', '6 11 52 42'],
+    ['led_red', 'led',      '5mm / 2V',           '10 18 36 34'],
+    ['r220',    'resistor', '红红棕金',            '6 21 52 22'],
+    ['r10k',    'resistor', '棕黑橙金',            '6 21 52 22'],
+    ['button',  'button',   '四脚 常开',           '12 10 40 40'],
+    ['ldr',     'ldr',      '亮 10k / 暗 1M',      '8 6 42 48']
+  ];
+  document.body.innerHTML = items.map(([k, ic, spec, vb]) => `
+    <div class="tile">
+      <svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round">${window.ICONS[ic] || ''}</svg>
+      <div class="sp">${spec}</div>
+    </div>`).join('');
+</script>
+</body>
+</html>

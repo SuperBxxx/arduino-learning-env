@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino 学习环境 · 说需求 → 看方案 → 三栏联动</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="chat">
+
+<header class="topbar">
+  <button class="brand" id="btn-brand" type="button" aria-label="回到首页" title="回到首页">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5.5" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="8.6" cy="12" r="1.7" fill="currentColor"/>
+      <path d="M10.3 12h4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="16.2" cy="12" r="1.7" stroke="currentColor" stroke-width="1.6"/>
+    </svg>
+  </button>
+  <nav class="crumbs" id="crumbs" aria-label="流程"></nav>
+  <button class="ghost" id="btn-restart" data-i18n="换一个">换一个</button>
+</header>
+
+<main>
+
+  <!-- ── 屏 1 ───────────────────────────────────────── -->
+  <section class="screen screen-chat" id="screen-chat" aria-label="说需求">
+    <aside class="chat-side">
+      <div class="side-head" data-i18n="会话">会话</div>
+      <button class="new-chat" id="btn-new" type="button">＋ <span data-i18n="新对话">新对话</span></button>
+      <div class="session-list" id="session-list"></div>
+      <div class="side-foot">
+      <button class="gear" id="llm-status" type="button" aria-label="连接模型" title="连接模型">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g fill="currentColor"><rect x="10.6" y="2.2" width="2.8" height="3.0" rx="0.6"/><rect x="10.6" y="2.2" width="2.8" height="3.0" rx="0.6" transform="rotate(60 12 12)"/><rect x="10.6" y="2.2" width="2.8" height="3.0" rx="0.6" transform="rotate(120 12 12)"/><rect x="10.6" y="2.2" width="2.8" height="3.0" rx="0.6" transform="rotate(180 12 12)"/><rect x="10.6" y="2.2" width="2.8" height="3.0" rx="0.6" transform="rotate(240 12 12)"/><rect x="10.6" y="2.2" width="2.8" height="3.0" rx="0.6" transform="rotate(300 12 12)"/></g><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+        <i class="dot" aria-hidden="true"></i>
+      </button>
+      <button class="lang-switch" id="btn-lang" type="button">EN</button>
+      </div>
+    </aside>
+    <div class="chat-main" id="chat-main" aria-live="polite"></div>
+  </section>
+
+  <!-- ── 屏 2 ───────────────────────────────────────── -->
+  <section class="screen screen-plan" id="screen-plan" aria-label="屏 2 方案与物件" hidden>
+    <div class="plan">
+      <div class="plan-main">
+        <div class="plan-left">
+          <h1 id="plan-title">—</h1>
+          <p class="pitch" id="plan-pitch"></p>
+          <p class="slotline" id="plan-slots"></p>
+          <div class="plan-controls" id="plan-controls"></div>
+          <ol class="preview" id="plan-preview"></ol>
+        </div>
+
+        <div class="plan-parts">
+          <div class="pane-head">
+            <span class="pane-title" data-i18n="物件">物件</span>
+            <span class="pane-note" data-i18n="默认全选">默认全选</span>
+          </div>
+          <div class="parts-grid" id="parts-grid"></div>
+        </div>
+
+        <div class="plan-detail">
+          <aside class="part-detail" id="part-detail" aria-live="polite"></aside>
+        </div>
+      </div>
+
+      <footer class="plan-foot">
+        <p class="hint" id="plan-hint"></p>
+        <button class="primary big" id="btn-build"><span data-i18n="开始搭建">开始搭建</span> <span aria-hidden="true">→</span></button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ── 屏 3 ───────────────────────────────────────── -->
+  <section class="screen screen-work" id="screen-workspace" aria-label="屏 3 三栏联动" hidden>
+    <div class="work">
+      <div class="pane circuit-pane">
+        <div class="pane-head">
+          <span class="pane-title" data-i18n="电路">电路</span>
+          <span class="pane-note" data-i18n="悬停任意一栏，另外两栏跟着亮">悬停任意一栏，另外两栏跟着亮</span>
+        </div>
+        <div class="circuit-stage" id="circuit-stage"></div>
+        <div class="circuit-foot" id="circuit-foot"></div>
+      </div>
+
+      <div class="split">
+        <div class="pane steps-pane">
+          <div class="pane-head">
+            <span class="pane-title" data-i18n="步骤">步骤</span>
+            <span class="pane-note" data-i18n="↑↓ 走 · Esc 取消">↑↓ 走 · Esc 取消</span>
+          </div>
+          <ol class="step-list" id="step-list" role="listbox" aria-label="操作步骤"></ol>
+        </div>
+
+        <div class="pane code-pane">
+          <div class="pane-head">
+            <span class="pane-title" data-i18n="代码">代码</span>
+            <button class="mini" id="btn-copy" type="button" data-i18n="复制">复制</button>
+          </div>
+          <div class="code-wrap" id="code-wrap" role="listbox" aria-label="代码"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button class="fab" id="btn-agent" type="button" aria-label="Assistant" title="Assistant">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v6a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.2V16H6.5A2.5 2.5 0 0 1 4 13.5z"/>
+  </svg>
+</button>
+
+<aside class="drawer" id="drawer" hidden aria-label="Assistant">
+  <header class="drawer-head">
+    <span data-i18n="助手">助手</span>
+    <button class="drawer-close" id="btn-drawer-close" type="button" aria-label="Close">×</button>
+  </header>
+  <div class="drawer-body" id="drawer-chat"></div>
+</aside>
+
+<dialog class="modal" id="cfg-dialog">
+  <form id="cfg-form">
+    <h2 data-i18n="连接模型">连接模型</h2>
+    <p class="modal-note" data-i18n="Key 只写进本机的 chat.config.json，不会存到浏览器里。">Key 只写进本机的 <code>chat.config.json</code>，不会存到浏览器里。</p>
+    <label><span data-i18n="接口地址">接口地址</span><input name="base" spellcheck="false" placeholder="https://api.deepseek.com/v1"></label>
+    <label><span data-i18n="模型">模型</span><input name="model" spellcheck="false" placeholder="deepseek-chat"></label>
+    <label><span>API Key</span><input name="key" type="password" spellcheck="false" placeholder="sk-..."></label>
+    <p class="modal-err" id="cfg-err"></p>
+    <div class="modal-actions">
+      <button type="button" class="link" id="cfg-cancel" data-i18n="取消">取消</button>
+      <button type="submit" class="primary" data-i18n="保存并连接">保存并连接</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/i18n.js"></script>
+<script src="data/circuits.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/util.js"></script>
+<script src="js/llm.js"></script>
+<script src="data/parts-art.js"></script>
+<script src="data/library.js"></script>
+<script src="js/blueprint.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/parts.js"></script>
+<script src="js/workspace.js"></script>
+<script src="js/app.js"></script>
+<script>window.App.start();</script>
+</body>
+</html>
